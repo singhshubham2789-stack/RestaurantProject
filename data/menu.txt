@@ -1,0 +1,8 @@
+Main Course|1|Margherita Pizza|249
+Main Course|2|Veg Burger|129
+Starter|3|Paneer Tikka|219
+Main Course|4|Masala Dosa|99
+Main Course|5|Veg Biryani|179
+Main Course|6|Butter Naan|45
+Beverage|7|Cold Coffee|89
+Dessert|8|Gulab Jamun|59

@@ -1,7 +1,6 @@
 // FoodItem.h
-// This file contains the FoodItem class.
-// One FoodItem object = one dish on our restaurant menu.
-// Phase 3: Data is now PRIVATE (Encapsulation).
+// FoodItem is an ABSTRACT base class.
+// Starter, MainCourse, Dessert, Beverage INHERIT from it.
 
 #ifndef FOODITEM_H
 #define FOODITEM_H
@@ -13,37 +12,25 @@ using namespace std;
 
 class FoodItem {
 private:
-    // ----- Private data members -----
-    // These can ONLY be used inside this class.
     int id;
     string name;
     double price;
 
 public:
-    // ----- Constructor -----
     FoodItem(int itemId, string itemName, double itemPrice) {
         id = itemId;
         name = itemName;
-        price = 0.0;            // Start with a safe value
-        setPrice(itemPrice);    // Use the setter, so the price is checked
+        price = 0.0;
+        setPrice(itemPrice);
     }
 
-    // ----- Getters (read-only access) -----
-    // 'const' means: this function only READS data, it never changes it.
-    int getId() const {
-        return id;
-    }
+    // Virtual destructor: delete on a base pointer also runs derived destructor
+    virtual ~FoodItem() {}
 
-    string getName() const {
-        return name;
-    }
+    int getId() const { return id; }
+    string getName() const { return name; }
+    double getPrice() const { return price; }
 
-    double getPrice() const {
-        return price;
-    }
-
-    // ----- Setter (controlled change) -----
-    // Returns true if the price was changed, false if it was rejected.
     bool setPrice(double newPrice) {
         if (newPrice <= 0) {
             cout << "Error: Price must be greater than 0. Price not changed." << endl;
@@ -53,13 +40,42 @@ public:
         return true;
     }
 
-    // ----- Display one row of the menu -----
-    void display() const {
+    // PURE VIRTUAL = ABSTRACTION (FoodItem objects cannot be created directly)
+    virtual string getCategory() const = 0;
+
+    // VIRTUAL = POLYMORPHISM (correct getCategory() is chosen at run time)
+    virtual void display() const {
         cout << left << setw(5) << id
              << setw(25) << name
+             << setw(14) << getCategory()
              << right << setw(10) << fixed << setprecision(2) << price
              << endl;
     }
+};
+
+// ----- Derived classes (INHERITANCE) -----
+class Starter : public FoodItem {
+public:
+    Starter(int id, string name, double price) : FoodItem(id, name, price) {}
+    string getCategory() const override { return "Starter"; }
+};
+
+class MainCourse : public FoodItem {
+public:
+    MainCourse(int id, string name, double price) : FoodItem(id, name, price) {}
+    string getCategory() const override { return "Main Course"; }
+};
+
+class Dessert : public FoodItem {
+public:
+    Dessert(int id, string name, double price) : FoodItem(id, name, price) {}
+    string getCategory() const override { return "Dessert"; }
+};
+
+class Beverage : public FoodItem {
+public:
+    Beverage(int id, string name, double price) : FoodItem(id, name, price) {}
+    string getCategory() const override { return "Beverage"; }
 };
 
 #endif

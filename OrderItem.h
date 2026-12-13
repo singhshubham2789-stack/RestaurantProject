@@ -1,36 +1,39 @@
 // OrderItem.h
-// One line of a customer's order, e.g. "2 x Veg Burger".
-// Phase 6: added operator overloading (+, +=, <<).
+// One line of an order. Keeps a snapshot of the dish (id, name, price).
+// Operator overloading: +, +=, <<
 
 #ifndef ORDERITEM_H
 #define ORDERITEM_H
 
 #include <iostream>
 #include <iomanip>
+#include <string>
 #include "FoodItem.h"
 using namespace std;
 
 class OrderItem {
 private:
-    FoodItem food;
+    int foodId;
+    string foodName;
+    double unitPrice;
     int quantity;
 
 public:
-    OrderItem(const FoodItem& item, int qty) : food(item) {
+    OrderItem(const FoodItem& item, int qty) {
+        foodId = item.getId();
+        foodName = item.getName();
+        unitPrice = item.getPrice();
         quantity = 1;
         setQuantity(qty);
     }
 
-    const FoodItem& getFood() const {
-        return food;
-    }
-
-    int getQuantity() const {
-        return quantity;
-    }
+    int getFoodId() const { return foodId; }
+    string getFoodName() const { return foodName; }
+    double getUnitPrice() const { return unitPrice; }
+    int getQuantity() const { return quantity; }
 
     double getItemTotal() const {
-        return food.getPrice() * quantity;
+        return unitPrice * quantity;
     }
 
     bool setQuantity(int newQuantity) {
@@ -42,33 +45,26 @@ public:
         return true;
     }
 
-    // ----- OPERATOR OVERLOADING -----
-
-    // 1) OrderItem + OrderItem  ->  total price of both (a double)
-    //    Example: double t = item1 + item2;
+    // OrderItem + OrderItem -> combined total
     double operator+(const OrderItem& other) const {
         return getItemTotal() + other.getItemTotal();
     }
 
-    // 2) cout << orderItem
-    //    "friend" lets this outside function use our class.
     friend ostream& operator<<(ostream& out, const OrderItem& item);
 };
 
-// 3) double += OrderItem   (adds an item's total to a running total)
-//    Not inside the class, because the LEFT side is a double, not an OrderItem.
+// double += OrderItem
 inline double& operator+=(double& total, const OrderItem& item) {
     total = total + item.getItemTotal();
     return total;
 }
 
-// Definition of cout << orderItem
 inline ostream& operator<<(ostream& out, const OrderItem& item) {
-    out << left << setw(25) << item.food.getName()
+    out << left << setw(25) << item.foodName
         << right << setw(5) << item.quantity
-        << setw(10) << fixed << setprecision(2) << item.food.getPrice()
+        << setw(10) << fixed << setprecision(2) << item.unitPrice
         << setw(12) << item.getItemTotal();
-    return out;   // returning 'out' allows chaining: cout << a << b
+    return out;
 }
 
 #endif

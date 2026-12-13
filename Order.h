@@ -1,6 +1,5 @@
-// // Order.h
+// Order.h
 // The customer's complete order = a list of OrderItem objects.
-// Phase 9: displayItems() can now print to the screen OR a file.
 
 #ifndef ORDER_H
 #define ORDER_H
@@ -17,7 +16,7 @@ private:
 
     int findItem(int foodId) const {
         for (size_t i = 0; i < items.size(); i++) {
-            if (items[i].getFood().getId() == foodId) {
+            if (items[i].getFoodId() == foodId) {
                 return (int)i;
             }
         }
@@ -75,7 +74,7 @@ public:
         return total;
     }
 
-    // Order table with ID column (used while editing the order)
+    // Order table with ID column
     void display() const {
         if (items.empty()) {
             cout << "Your order is empty." << endl;
@@ -91,7 +90,7 @@ public:
         cout << "---------------------------------------------------------------" << endl;
 
         for (size_t i = 0; i < items.size(); i++) {
-            cout << left << setw(5) << items[i].getFood().getId()
+            cout << left << setw(5) << items[i].getFoodId()
                  << items[i] << endl;
         }
 
@@ -100,7 +99,7 @@ public:
              << right << setw(12) << fixed << setprecision(2) << getSubtotal() << endl;
     }
 
-    // Item rows only. 'out' can be cout (screen) or an ofstream (file).
+    // Item rows only (used on the final bill). 'out' can be cout or a file.
     void displayItems(ostream& out) const {
         for (size_t i = 0; i < items.size(); i++) {
             out << items[i] << endl;
